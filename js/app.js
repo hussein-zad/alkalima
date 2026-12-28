@@ -174,6 +174,9 @@ function openBook(id) {
   html += '<div class="section"><h2>الكتاب الأصلي</h2>';
   if (A(b.id).book) {
     html += '<button class="btn" data-dl="' + A(b.id).book + '|' + esc(b.id + '-book.pdf') + '">حمّل الكتاب كامل PDF</button>';
+  } else if (A(b.id).bookUrl) {
+    html += '<button class="btn" data-url="' + A(b.id).bookUrl + '|' + esc(b.id + '-book.pdf') + '">حمّل الكتاب كامل PDF</button>';
+    html += '<div class="note">الملف كبير، فبيتحمّل مرة واحدة من الموقع ويتحفظ في التنزيلات، وبعدها يفتح من غير نت.</div>';
   } else {
     html += '<div class="note">' + esc(b.bookNote || 'الكتاب الأصلي مش متاح إلكترونيًا بشكل قانوني، فاللي في التطبيق هو الملخص والصوت والإنفوجرافيك من إعداد أ. حسين أيمن محمد.') + '</div>';
   }
@@ -181,6 +184,16 @@ function openBook(id) {
 
   $("#app").innerHTML = html;
   $("#back").addEventListener("click", function () { try { history.replaceState(null, "", "#"); } catch (e) {} renderHome(); });
+  var urls = document.querySelectorAll("[data-url]");
+  for (var w = 0; w < urls.length; w++) {
+    urls[w].addEventListener("click", function () {
+      var u = this.getAttribute("data-url").split("|");
+      if (window.AndroidSave && window.AndroidSave.saveUrl) {
+        try { window.AndroidSave.saveUrl(u[0], u[1]); return; } catch (e) {}
+      }
+      download(u[0], u[1]);
+    });
+  }
   var dls = document.querySelectorAll("[data-dl]");
   for (var d = 0; d < dls.length; d++) {
     dls[d].addEventListener("click", function () {
