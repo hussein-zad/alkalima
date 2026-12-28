@@ -123,7 +123,7 @@ function openBook(id) {
     var A0 = A(b.id);
     html += '<div class="section"><h2>الكتاب</h2>';
     if (A0.book) {
-      html += '<button class="btn" data-dl="' + A0.book + '|' + esc(b.id + '-book.pdf') + '">حمّل الكتاب PDF</button>';
+      html += '<button class="btn" data-dl="' + A0.book + '|' + esc(b.id + '-book.pdf') + '">حمّل الكتاب كامل PDF</button>';
       html += '<div class="note">ده ملف الكتاب كامل. والملخص المكتوب والصوت والإنفوجرافيك بيتجهزوا وهيتضافوا هنا.</div>';
     } else {
       html += '<div class="note">' + esc(b.bookNote || 'الملخص والصوت والإنفوجرافيك لهذا الكتاب بيتجهزوا.') + '</div>';
@@ -173,7 +173,7 @@ function openBook(id) {
   /* original book */
   html += '<div class="section"><h2>الكتاب الأصلي</h2>';
   if (A(b.id).book) {
-    html += '<button class="btn" data-dl="' + A(b.id).book + '|' + esc(b.id + '-book.pdf') + '">حمّل الكتاب PDF</button>';
+    html += '<button class="btn" data-dl="' + A(b.id).book + '|' + esc(b.id + '-book.pdf') + '">حمّل الكتاب كامل PDF</button>';
   } else {
     html += '<div class="note">' + esc(b.bookNote || 'الكتاب الأصلي مش متاح إلكترونيًا بشكل قانوني، فاللي في التطبيق هو الملخص والصوت والإنفوجرافيك من إعداد أ. حسين أيمن محمد.') + '</div>';
   }
