@@ -217,6 +217,17 @@ document.addEventListener("DOMContentLoaded", function () {
     return false;
   };
   if ("serviceWorker" in navigator && location.protocol.indexOf("http") === 0) {
-    navigator.serviceWorker.register("sw.js").catch(function () {});
+    navigator.serviceWorker.register("sw.js").then(function (reg) {
+      var ask = function () {
+        if (navigator.serviceWorker.controller) {
+          navigator.serviceWorker.controller.postMessage({ type: "prefetch" });
+        } else if (reg && reg.active) {
+          reg.active.postMessage({ type: "prefetch" });
+        }
+      };
+      navigator.serviceWorker.ready.then(function () { setTimeout(ask, 1200); });
+      window.addEventListener("online", ask);
+      document.addEventListener("visibilitychange", function () { if (!document.hidden) ask(); });
+    }).catch(function () {});
   }
 });
