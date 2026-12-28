@@ -143,6 +143,7 @@ function openBook(id) {
   }
 
   /* audio */
+  if (!b.noAudio) {
   html += '<div class="section"><h2>الملخص الصوتي</h2>';
   if (A(b.id).audio) {
     html += '<audio controls preload="none" src="' + A(b.id).audio + '"></audio>';
@@ -151,6 +152,7 @@ function openBook(id) {
     html += '<div class="note">التسجيل الصوتي بيتسجل بصوت دكتور جامعي بالعامية المصرية، وهيتضاف هنا أول ما يخلص.</div>';
   }
   html += '</div>';
+  }
 
   /* written summary */
   for (var i = 0; i < c.sections.length; i++) html += sectionHTML(c.sections[i]);
