@@ -216,7 +216,7 @@ document.addEventListener("DOMContentLoaded", function () {
     }
     return false;
   };
-  if ("serviceWorker" in navigator && location.protocol.indexOf("http") === 0) {
+  if ("serviceWorker" in navigator && location.protocol.indexOf("http") === 0 && !window.AndroidSave) {
     navigator.serviceWorker.register("sw.js").then(function (reg) {
       var ask = function () {
         if (navigator.serviceWorker.controller) {
