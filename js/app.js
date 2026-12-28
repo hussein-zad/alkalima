@@ -49,7 +49,7 @@ function card(b) {
     '<div class="card-body">' +
       '<div class="why">' + esc(b.w) + '</div>' +
       '<div class="badges">' +
-        (ready ? '<span class="badge">ملخص</span>' : '<span class="badge">قيد الإعداد</span>') +
+        (ready ? '<span class="badge">ملخص</span>' : (A(b.id).book ? '<span class="badge">الكتاب PDF</span>' : '<span class="badge">قيد الإعداد</span>')) +
         (A(b.id).audio ? '<span class="badge">صوت</span>' : '') +
         (A(b.id).info ? '<span class="badge">إنفوجرافيك</span>' : '') +
         (A(b.id).pdf ? '<span class="badge">PDF</span>' : '') +
@@ -120,9 +120,24 @@ function openBook(id) {
   html += '</div>';
 
   if (!c) {
-    html += '<div class="section"><div class="note">ملخص هذا الكتاب لسه بيتجهز. الكتب بتتنزل على دفعات، وكل كتاب بيظهر هنا أول ما يخلص.</div></div>';
+    var A0 = A(b.id);
+    html += '<div class="section"><h2>الكتاب</h2>';
+    if (A0.book) {
+      html += '<button class="btn" data-dl="' + A0.book + '|' + esc(b.id + '-book.pdf') + '">حمّل الكتاب PDF</button>';
+      html += '<div class="note">ده ملف الكتاب كامل. والملخص المكتوب والصوت والإنفوجرافيك بيتجهزوا وهيتضافوا هنا.</div>';
+    } else {
+      html += '<div class="note">' + esc(b.bookNote || 'الملخص والصوت والإنفوجرافيك لهذا الكتاب بيتجهزوا.') + '</div>';
+    }
+    html += '</div>';
     $("#app").innerHTML = html;
-    $("#back").addEventListener("click", renderHome);
+    $("#back").addEventListener("click", function () { try { history.replaceState(null, "", "#"); } catch (e) {} renderHome(); });
+    var d0 = document.querySelectorAll("[data-dl]");
+    for (var q0 = 0; q0 < d0.length; q0++) {
+      d0[q0].addEventListener("click", function () {
+        var pp = this.getAttribute("data-dl").split("|");
+        download(pp[0], pp[1]);
+      });
+    }
     window.scrollTo(0, 0);
     return;
   }
