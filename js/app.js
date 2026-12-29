@@ -60,6 +60,7 @@ function card(b) {
 }
 
 function renderHome() {
+  document.body.classList.add("home");
   var html = '';
   html += '<div class="search-wrap"><input class="search" id="q" type="search" placeholder="ابحث باسم الكتاب أو المؤلف" value="' + esc(S.q) + '"></div>';
   html += '<div class="chips">';
@@ -105,6 +106,7 @@ function sectionHTML(sec) {
 }
 
 function openBook(id) {
+  document.body.classList.remove("home");
   var b = byId(id);
   if (!b) return;
   if (location.hash !== "#book=" + id) {

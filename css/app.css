@@ -131,3 +131,8 @@ audio{width:100%;margin:8px 0 4px}
   padding:22px 18px 30px;border-top:1px solid var(--line);margin-top:10px
 }
 .foot-small{font-size:13px;color:#7b8a83;margin-top:6px}
+
+.cover{display:none}
+.cover img{display:block;width:100%;height:auto}
+body.home .cover{display:block}
+body.home header.top{display:none}
