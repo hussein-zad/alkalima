@@ -1,1 +1,1 @@
-window.ASSETS = {"grow-mind": {"book": "assets/books/grow-mind.pdf"}, "khawatir": {"book": "assets/books/khawatir.pdf"}, "talaq": {"book": "assets/books/talaq.pdf"}};
+window.ASSETS = {"grow-mind": {"book": "assets/books/grow-mind.pdf", "info": "assets/info/grow-mind.png"}, "khawatir": {"book": "assets/books/khawatir.pdf", "info": "assets/info/khawatir.png"}, "talaq": {"book": "assets/books/talaq.pdf", "info": "assets/info/talaq.png"}};
