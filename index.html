@@ -8,7 +8,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="stylesheet" href="css/app.css">
 </head>
-<body>
+<body class="home">
 
 <div id="splash">
   <div class="splash-inner">
@@ -30,7 +30,9 @@
   </div>
 </header>
 
-<main id="app"></main>
+<main id="app">
+<div class="search-wrap"><input class="search" id="q" type="search" placeholder="ابحث باسم الكتاب أو المؤلف" value=""></div><div class="chips"><button class="chip on" data-cat="all">كل الأقسام</button><button class="chip" data-cat="hussein">كتب أ. حسين أيمن محمد</button></div><div class="count">3 كتاب</div><div class="grid"><div class="card" data-id="grow-mind"><div class="cover c1"><div class="ct">كيف تنمي عقلك من منظور نفسي</div><div class="ca">أ. حسين أيمن محمد</div></div><div class="card-body"><div class="why">كتاب المؤلف نفسه: كيف ينمو العقل ويتغير من منظور علم النفس.</div><div class="badges"><span class="badge">الكتاب PDF</span><span class="badge">إنفوجرافيك</span><span class="badge">الكتاب</span></div></div></div><div class="card" data-id="khawatir"><div class="cover c1"><div class="ct">خواطر ورسائل نفسية</div><div class="ca">أ. حسين أيمن محمد</div></div><div class="card-body"><div class="why">خواطر نفسية قصيرة في فهم الذات والعلاقات.</div><div class="badges"><span class="badge">الكتاب PDF</span><span class="badge">إنفوجرافيك</span><span class="badge">الكتاب</span></div></div></div><div class="card" data-id="talaq"><div class="cover c1"><div class="ct">دراسة حول ظاهرة الطلاق في المجتمع المصري</div><div class="ca">أ. حسين أيمن محمد</div></div><div class="card-body"><div class="why">دراسة ميدانية في أسباب الطلاق ووسائل الوقاية منه.</div><div class="badges"><span class="badge">الكتاب PDF</span><span class="badge">إنفوجرافيك</span><span class="badge">الكتاب</span></div></div></div></div>
+</main>
 
 <footer class="foot">
   <div>مركز الكلمة للصحة النفسية والإرشاد النفسي والأسري</div>
@@ -41,7 +43,7 @@
     <a id="hurdownload" href="https://github.com/hussein-zad/hur/releases/download/v1.0/hur.apk" style="display:block;margin-top:12px;background:linear-gradient(180deg,#E7C877,#D8B45A);color:#0E2320;text-align:center;font-weight:800;font-size:17px;padding:13px;border-radius:12px;text-decoration:none">حمّل مكتبة حور</a>
   </div>
   <div class="foot-small"><a id="kotobilink" href="https://hussein-zad.github.io/hussein-kotobi/">كتبي صوتية — كتب أ. حسين أيمن محمد بالصوت</a></div>
-  <div class="foot-small" id="appver">الإصدار ١.٩</div>
+  <div class="foot-small" id="appver">الإصدار ٢.٣</div>
 </footer>
 
 <script src="js/data.js"></script>
